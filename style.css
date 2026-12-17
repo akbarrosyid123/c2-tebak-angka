@@ -1,0 +1,204 @@
+/* ==========================================================
+   File: style.css
+   Tujuan: tampilan Tebak Angka. Susunan vertikal sesuai docs/layout.md:
+   header -> panel pemain -> panel komputer. Kelas di file ini harus
+   sama persis dengan kelas di src/ui.js dan index.html.
+   ========================================================== */
+
+/* Blok reset: hilangkan margin dan padding bawaan browser agar ukuran konsisten. */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Blok body: font, warna dasar, dan jarak tepi halaman. */
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6fb;
+  color: #222;
+  padding: 16px;
+}
+
+/* Blok kontainer utama: satu kolom, lebar dibatasi agar nyaman dibaca. */
+.tebak {
+  max-width: 560px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Blok header: judul di bagian paling atas, rata tengah. */
+.tebak-header {
+  text-align: center;
+  padding: 8px 0;
+}
+
+/* Blok judul header: ukuran besar dengan warna biru gelap. */
+.tebak-header h1 {
+  font-size: 1.6rem;
+  color: #1f2a44;
+}
+
+/* Blok panel: kotak putih untuk setiap bagian (pemain dan komputer). */
+.panel {
+  background: #fff;
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Blok judul panel dan subjudul: ukuran sedang dengan garis bawah tipis. */
+.panel h2 {
+  font-size: 1.1rem;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #e5e8f0;
+}
+
+/* Blok subjudul riwayat: lebih kecil dari judul panel. */
+.panel h3 {
+  font-size: 0.95rem;
+  color: #555;
+  margin-top: 4px;
+}
+
+/* Blok info rentang dan sisa percobaan: teks sedikit tebal agar mudah dibaca sekilas. */
+.info {
+  font-weight: bold;
+}
+
+/* Blok baris rentang: label dan pilihan berdampingan. */
+.baris-rentang {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Blok pilihan rentang: lebar wajar dengan tinggi nyaman disentuh. */
+.baris-rentang select {
+  padding: 6px 8px;
+  font-size: 1rem;
+}
+
+/* Blok baris tebakan: label, kotak angka, dan tombol berdampingan. */
+.tebak-baris {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Blok kotak tebakan: mengisi sisa lebar baris dan tinggi nyaman disentuh. */
+.input-tebak {
+  flex: 1;
+  min-width: 120px;
+  padding: 10px;
+  font-size: 1rem;
+  border: 1px solid #c9ced9;
+  border-radius: 6px;
+}
+
+/* Blok tombol utama: warna biru, dipakai untuk Tebak dan Mulai. */
+.btn-utama {
+  padding: 10px 16px;
+  font-size: 1rem;
+  background: #2f6fed;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Blok tombol utama saat dinonaktifkan: warna pudar dan kursor biasa. */
+.btn-utama:disabled {
+  background: #9fb8e8;
+  cursor: not-allowed;
+}
+
+/* Blok pesan status: tinggi tetap agar tata letak tidak lompat saat pesan berubah. */
+.pesan {
+  min-height: 1.4em;
+  font-weight: bold;
+  color: #1f7a3d;
+}
+
+/* Blok pesan error: warna merah untuk petunjuk dan penolakan input. */
+.pesan.error {
+  color: #b42318;
+}
+
+/* Blok daftar riwayat: tanpa poin, dengan jarak antarbaris. */
+.riwayat {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+/* Blok satu baris riwayat: garis tipis di bawah agar mudah dipindai. */
+.riwayat-item {
+  padding: 4px 0;
+  border-bottom: 1px dashed #e5e8f0;
+}
+
+/* Blok rekor: teks kecil dengan warna hijau agar terlihat sebagai pencapaian. */
+.rekor {
+  font-size: 0.95rem;
+  color: #1f7a3d;
+}
+
+/* Blok tombol Main Lagi: warna netral agar tidak bersaing dengan tombol Tebak. */
+.btn-ulang {
+  align-self: flex-start;
+  padding: 8px 14px;
+  font-size: 0.95rem;
+  background: #eef1f7;
+  color: #1f2a44;
+  border: 1px solid #c9ced9;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Blok tulisan tebakan komputer: teks utama panel komputer. */
+.komputer-info {
+  font-size: 1rem;
+  min-height: 2.6em;
+}
+
+/* Blok jumlah langkah komputer: teks kecil dengan warna abu-abu. */
+.komputer-langkah {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* Blok baris umpan balik: tiga tombol berdampingan dan turun ke baris baru jika sempit. */
+.umpan-baris {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Blok tombol umpan balik: tombol putih dengan tepi, mudah disentuh di HP. */
+.btn-umpan {
+  flex: 1;
+  min-width: 110px;
+  padding: 10px;
+  font-size: 0.95rem;
+  background: #fff;
+  color: #1f2a44;
+  border: 1px solid #2f6fed;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Blok tombol umpan balik saat dinonaktifkan: tampil pudar. */
+.btn-umpan:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

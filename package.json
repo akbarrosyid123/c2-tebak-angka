@@ -1,0 +1,11 @@
+{
+  "name": "c2-tebak-angka",
+  "version": "1.0.0",
+  "description": "Tebak angka: kondisi, perulangan, binary search, dan rekor di localStorage.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "start": "python -m http.server 8000"
+  }
+}

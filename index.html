@@ -1,0 +1,104 @@
+<!-- Deklarasi tipe dokumen HTML5. -->
+<!DOCTYPE html>
+<!-- Elemen html dengan bahasa Indonesia agar pembaca layar dan browser tahu bahasanya. -->
+<html lang="id">
+<!-- Bagian head: metadata, judul, dan stylesheet. Tidak tampil langsung di halaman. -->
+<head>
+  <!-- Karakter UTF-8 agar simbol seperti tanda kutip dan tanda hubung tampil benar. -->
+  <meta charset="UTF-8">
+  <!-- Viewport agar halaman menyesuaikan lebar layar HP. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Judul yang muncul di tab browser. -->
+  <title>Tebak Angka</title>
+  <!-- Ikon tab. Data URI kosong dipakai supaya browser tidak meminta favicon.ico
+       dan console tidak menampilkan error 404. -->
+  <link rel="icon" href="data:,">
+  <!-- Menghubungkan file CSS untuk tampilan. -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<!-- Bagian body: isi halaman yang terlihat. Urutan elemen sama dengan docs/wireframe.md. -->
+<body>
+  <!-- Elemen main menandai konten utama halaman. -->
+  <main class="tebak">
+    <!-- Header berisi judul aplikasi (baris paling atas wireframe). -->
+    <header class="tebak-header">
+      <!-- Judul utama halaman. -->
+      <h1>Tebak Angka</h1>
+    </header>
+
+    <!-- Panel pemain: menebak angka rahasia (bagian "Giliran Pemain" di wireframe). -->
+    <section class="panel" id="panelTebak" aria-labelledby="pemainTitle">
+      <!-- Judul bagian pemain. -->
+      <h2 id="pemainTitle">Giliran Pemain</h2>
+      <!-- Info rentang dan sisa percobaan; diisi oleh renderInfo() di ui.js. -->
+      <p id="info" class="info"></p>
+      <!-- Baris pilihan rentang (bonus B1). -->
+      <div class="baris-rentang">
+        <!-- Label untuk pilihan rentang. -->
+        <label for="rangeSelect">Rentang</label>
+        <!-- Pilihan rentang: normal 1-100 atau mudah 1-50. Nilai harus sama dengan kunci MODES di logic.js. -->
+        <select id="rangeSelect">
+          <!-- Mode normal: 1 sampai 100. -->
+          <option value="normal">1 - 100</option>
+          <!-- Mode mudah: 1 sampai 50. -->
+          <option value="mudah">1 - 50 (mudah)</option>
+        </select>
+      </div>
+      <!-- Baris kotak tebakan dan tombol Tebak. -->
+      <div class="tebak-baris">
+        <!-- Label untuk kotak tebakan. -->
+        <label for="guessInput">Tebakanmu</label>
+        <!-- Kotak angka untuk tebakan pemain. Validasi dilakukan di logic.js, bukan di atribut HTML. -->
+        <input type="number" id="guessInput" class="input-tebak" inputmode="numeric">
+        <!-- Tombol untuk mengirim tebakan. type="button" mencegah pengiriman form. -->
+        <button type="button" id="guessButton" class="btn-utama">Tebak</button>
+      </div>
+      <!-- Pesan petunjuk atau alasan penolakan; aria-live membuat pembaca layar mengumumkannya. -->
+      <p id="message" class="pesan" aria-live="polite"></p>
+      <!-- Judul riwayat tebakan. -->
+      <h3>Riwayat</h3>
+      <!-- Daftar riwayat tebakan; item dibuat oleh renderHistory() di ui.js. -->
+      <ul id="history" class="riwayat"></ul>
+      <!-- Tulisan rekor percobaan terbaik; diisi oleh renderBest() di ui.js. -->
+      <p id="best" class="rekor"></p>
+      <!-- Tombol Main Lagi: mengosongkan state permainan. -->
+      <button type="button" id="restartButton" class="btn-ulang">Main Lagi</button>
+    </section>
+
+    <!-- Panel komputer: komputer menebak dengan binary search (bagian "Komputer Menebak" di wireframe). -->
+    <section class="panel" id="panelKomputer" aria-labelledby="komputerTitle">
+      <!-- Judul bagian komputer. -->
+      <h2 id="komputerTitle">Komputer Menebak</h2>
+      <!-- Tombol Mulai: memulai pencarian komputer dari rentang penuh. -->
+      <button type="button" id="computerStartButton" class="btn-utama">Mulai</button>
+      <!-- Tebakan komputer dan pertanyaan kepada pemain. -->
+      <p id="computerInfo" class="komputer-info"></p>
+      <!-- Tiga tombol umpan balik untuk tebakan komputer. -->
+      <div class="umpan-baris">
+        <!-- Tebakan komputer lebih kecil dari angkamu. -->
+        <button type="button" id="btnLow" class="btn-umpan">Terlalu kecil</button>
+        <!-- Tebakan komputer lebih besar dari angkamu. -->
+        <button type="button" id="btnHigh" class="btn-umpan">Terlalu besar</button>
+        <!-- Tebakan komputer sama dengan angkamu. -->
+        <button type="button" id="btnCorrect" class="btn-umpan">Benar</button>
+      </div>
+      <!-- Jumlah langkah yang sudah dipakai komputer. -->
+      <p id="computerSteps" class="komputer-langkah"></p>
+    </section>
+  </main>
+  <!-- Memuat modul JavaScript utama. type="module" membuat import dan export bekerja.
+       CATATAN: modul hanya jalan lewat server lokal (lihat README), bukan klik dua kali.
+       Karena itu dicek dulu: kalau halaman dibuka lewat file://, browser memblokir
+       modul ES, jadi petunjuk ditampilkan langsung di halaman. -->
+  <script type="module">
+    if (location.protocol === "file:") {
+      const pesan = document.createElement("p");
+      pesan.className = "pesan error";
+      pesan.textContent = "Halaman ini harus dibuka lewat server lokal: jalankan npm start lalu buka http://localhost:8000. Klik dua kali index.html tidak bisa memuat modul ES.";
+      document.querySelector("main").prepend(pesan);
+    } else {
+      import("./src/main.js");
+    }
+  </script>
+</body>
+</html>
